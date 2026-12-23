@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Layanan Laboratorium Komputer — Tipe E</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="container topbar">
+      <a class="brand" href="#">
+        <span class="brand-mark">LK</span>
+        <span>Layanan Laboratorium Komputer</span>
+      </a>
+      <nav aria-label="Navigasi utama">
+        <a href="#layanan">Layanan</a>
+        <a href="#jadwal">Jadwal</a>
+        <a href="#form-section">Formulir Minat</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Layanan Laboratorium Komputer</h1>
+      <p>Temukan jadwal praktikum dan bantuan laboratorium.</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <section id="layanan">
+      <div class="section-head">
+        <h2>Daftar Layanan</h2>
+      </div>
+
+      <div class="controls">
+        <div class="filter-bar" role="group" aria-label="Filter kategori">
+          <button class="filter-btn active" data-filter="Semua" type="button">Semua</button>
+          <button class="filter-btn" data-filter="Akademik" type="button">Akademik</button>
+          <button class="filter-btn" data-filter="Fasilitas" type="button">Fasilitas</button>
+          <button class="filter-btn" data-filter="Dukungan" type="button">Dukungan</button>
+        </div>
+        <input
+          id="searchInput"
+          class="search-input"
+          type="search"
+          placeholder="Cari layanan atau topik..."
+          aria-label="Cari layanan"
+        />
+      </div>
+
+      <div class="cards-grid" id="cardsGrid">
+        <article class="card" data-category="Akademik" data-topic="konsultasi">
+          <span class="badge">Akademik</span>
+          <h3>Jadwal praktikum</h3>
+          <p>Lihat informasi sesi praktikum yang tersedia.</p>
+          <button class="card-btn" type="button" data-select-topic="konsultasi">Pilih di Formulir</button>
+        </article>
+        <article class="card" data-category="Fasilitas" data-topic="peminjaman ruang">
+          <span class="badge">Fasilitas</span>
+          <h3>Peminjaman ruang</h3>
+          <p>Pelajari layanan permintaan penggunaan laboratorium.</p>
+          <button class="card-btn" type="button" data-select-topic="peminjaman ruang">Pilih di Formulir</button>
+        </article>
+        <article class="card" data-category="Dukungan" data-topic="bantuan perangkat lunak">
+          <span class="badge">Dukungan</span>
+          <h3>Bantuan perangkat lunak</h3>
+          <p>Cari bantuan penggunaan perangkat lunak praktikum.</p>
+          <button class="card-btn" type="button" data-select-topic="bantuan perangkat lunak">Pilih di Formulir</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="jadwal">
+      <h2>Jadwal Layanan</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Layanan</th>
+              <th>Hari</th>
+              <th>Waktu</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Konsultasi HTML dan CSS</td>
+              <td>Senin</td>
+              <td>13.00–15.00</td>
+            </tr>
+            <tr>
+              <td>Peminjaman ruang</td>
+              <td>Selasa–Kamis</td>
+              <td>09.00–15.00</td>
+            </tr>
+            <tr>
+              <td>Bantuan perangkat lunak</td>
+              <td>Jumat</td>
+              <td>09.00–12.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="form-section">
+      <div class="form-panel">
+        <h2>Formulir Minat</h2>
+        <form id="minatForm" novalidate>
+          <div class="form-grid">
+            <div>
+              <label for="nama">Nama</label>
+              <input id="nama" name="nama" type="text" required placeholder="Nama lengkap" />
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" required placeholder="nama@kampus.ac.id" />
+            </div>
+            <div class="full">
+              <label for="topik">Topik</label>
+              <select id="topik" name="topik" required>
+                <option value="konsultasi">konsultasi</option>
+                <option value="peminjaman ruang">peminjaman ruang</option>
+                <option value="bantuan perangkat lunak">bantuan perangkat lunak</option>
+              </select>
+            </div>
+            <div class="full">
+              <label for="pesan">Pesan</label>
+              <textarea id="pesan" name="pesan" rows="4" required placeholder="Tuliskan kebutuhan praktikum atau jadwal"></textarea>
+            </div>
+          </div>
+          <button class="submit-btn" type="submit">Kirim</button>
+          <div id="alertBox" class="alert" role="status" aria-live="polite"></div>
+        </form>
+
+        <div class="history">
+          <strong class="history-title">Riwayat Pengajuan Simulasi (Browser)</strong>
+          <ul id="historyList">
+            <li>Belum ada pengajuan tersimpan.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
